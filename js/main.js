@@ -119,13 +119,25 @@ if (cantidadProductos === 0) {
 
     const montoDescuento = (totalCompra * porcentajeDescuento) / 100;
     const totalFinal = totalCompra - montoDescuento;
+    let detalleCuotas = "";
+
+    for (let cuotas = 1; cuotas <= 3; cuotas++) {
+        const valorCuota = (totalFinal / cuotas).toFixed(2);
+        if (cuotas === 1) {
+            detalleCuotas += "1 pago de $" + valorCuota + "\n";
+        } else {
+            detalleCuotas += cuotas + " cuotas sin interés de $" + valorCuota + "\n";
+        }
+    }
 
     const ticketFinal =
         "RESUMEN DE COMPRA\n" +
         "Productos totales: " + cantidadProductos + "\n" +
         "Subtotal: $" + totalCompra + "\n" +
         "Descuento aplicado: " + porcentajeDescuento + "% (-$" + montoDescuento + ")\n" +
-        "Total a pagar: $" + totalFinal;
+        "Total a pagar: $" + totalFinal + "\n\n" +
+        "OPCIONES DE PAGO:\n" +
+        detalleCuotas;
 
     alert(ticketFinal);
     console.log(ticketFinal);
