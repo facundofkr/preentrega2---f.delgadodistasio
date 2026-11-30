@@ -1,3 +1,4 @@
+// Precios base y acumuladores del carrito
 const precioRemera = 15000;
 const precioBuzo = 30000;
 const precioGorra = 10000;
@@ -6,6 +7,7 @@ let totalCompra = 0;
 let cantidadProductos = 0;
 let seguirComprando = true;
 
+// Bucle principal del menú de tienda
 do {
     const opcionIngresada = prompt(
         "TIENDA ONLINE\n" +
@@ -16,6 +18,7 @@ do {
         "Ingresá el número de opción:"
     );
 
+    // Validación de la opción ingresada
     if (opcionIngresada === null) {
         seguirComprando = false;
         break;
@@ -40,6 +43,7 @@ do {
     let precioSeleccionado = 0;
     let nombreProducto = "";
 
+    // Selección de producto según opción
     switch (opcionNumerica) {
         case 1:
             precioSeleccionado = precioRemera;
@@ -66,6 +70,7 @@ do {
         break;
     }
 
+    // Pedido y validación de cantidad
     const cantidadIngresada = prompt("¿Cuántas unidades de " + nombreProducto + " querés llevar?");
 
     if (cantidadIngresada === null) {
@@ -95,6 +100,7 @@ do {
         continue;
     }
 
+    // Actualización de totales
     const subtotal = precioSeleccionado * cantidad;
     totalCompra += subtotal;
     cantidadProductos += cantidad;
@@ -103,6 +109,7 @@ do {
     console.log("Agregado: " + nombreProducto + " x" + cantidad + " = $" + subtotal);
 } while (seguirComprando);
 
+// Cierre de compra y cálculo de descuentos
 if (cantidadProductos === 0) {
     alert("No agregaste productos al carrito.");
     console.log("Compra finalizada sin productos.");
@@ -121,6 +128,7 @@ if (cantidadProductos === 0) {
     const totalFinal = totalCompra - montoDescuento;
     let detalleCuotas = "";
 
+    // Cálculo de opciones en cuotas
     for (let cuotas = 1; cuotas <= 3; cuotas++) {
         const valorCuota = (totalFinal / cuotas).toFixed(2);
         if (cuotas === 1) {
@@ -130,6 +138,7 @@ if (cantidadProductos === 0) {
         }
     }
 
+    // Salida del ticket final
     const ticketFinal =
         "RESUMEN DE COMPRA\n" +
         "Productos totales: " + cantidadProductos + "\n" +
